@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>NBA LIVE — Frontend Launcher</title>
+  <link rel="stylesheet" href="assets/launcher.css">
+</head>
+<body>
+  <div id="app" data-theme="edition">
+<header class="titlebar">
+<div class="window-title"><span class="window-icon">B</span> NBA LIVE · Frontend Interface <span style="opacity:.6;font-weight:normal">/ Launcher</span></div>
+<div class="window-meta" id="nativeBridgeStatus">NBA LIVE FRONTEND · HTML PROTOTYPE</div>
+</header>
+<div class="menubar">
+<div class="navleft"><div class="navlabel" id="pageName">Select a Game</div><div class="mini-breadcrumb"><span id="breadcrumbRoot">NBA LIVE</span> <span>›</span> <span class="current" id="breadcrumbEnd">CHOOSE EDITION</span></div></div>
+<div class="navtools"><label class="theme-label" for="themeSelect">Visual style</label>
+<select aria-label="Choose interface theme" class="glossy-select" id="themeSelect">
+<option value="edition">Game Edition (Auto)</option><option value="xp">XP Blue</option><option value="modern">Modern</option><option value="silver">XP Gray</option><option value="olive">XP Olive</option><option value="dark">Dark Mode</option>
+</select>
+</div>
+</div>
+    <!-- The five screens are mounted here, in order, by assets/boot.js. -->
+  </div>
+  <script src="assets/boot.js?rev=overlay-transitions-20261216-r1"></script>
+</body>
+</html>

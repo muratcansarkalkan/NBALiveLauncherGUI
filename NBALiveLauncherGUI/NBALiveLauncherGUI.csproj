@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Frontend\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ReferenceMainIni\**\main.ini" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\app.ico" />
+    <EmbeddedResource Include="Resources\nba05_settings_schema.json" />
+    <EmbeddedResource Include="Resources\nba06_settings_schema.json" />
+    <EmbeddedResource Include="Resources\nba07_settings_schema.json" />
+    <EmbeddedResource Include="Resources\nba08_settings_schema.json" />
+    <EmbeddedResource Include="Resources\nba05_settings_reference.dat" />
+    <EmbeddedResource Include="Resources\nba06_settings_reference.dat" />
+    <EmbeddedResource Include="Resources\nba07_settings_reference.dat" />
+    <EmbeddedResource Include="Resources\nba08_settings_reference.dat" />
+  </ItemGroup>
+</Project>

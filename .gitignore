@@ -1,0 +1,24 @@
+# Visual Studio and per-user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build and publish output
+**/bin/
+**/obj/
+**/publish/
+TestResults/
+*.trx
+
+# Local launcher settings, deployed profiles, and backups
+launcher_gui.json
+.launcher_state/
+profiles/
+*.exe.WebView2/
+
+# Common generated files
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,146 @@
+<!-- Screen fragment: selectView -->
+<section aria-label="Team selection" class="view" id="selectView">
+<main class="stage">
+<div class="panel team-column" id="leftTeamPanel">
+<div class="side-label">AWAY TEAM</div>
+<div class="badge-disc" id="leftBadge"><img class="team-logo-image" id="leftTeamLogo" alt="" hidden><span>BOS</span></div>
+<div class="team-name" id="leftTeamName">Boston Celtics</div>
+<select aria-label="Away team" class="glossy-select team-dropdown" id="leftTeam"></select>
+<div class="team-meta">Select away team</div>
+</div>
+<div class="panel jersey-column" id="leftModelPanel">
+<div class="jersey-tag">Away jersey</div>
+<div class="model-holder"><iframe class="jersey-3d-frame" id="leftJerseyFrame" src="assets/jersey_3d_preview.html?side=left" title="Left 3D jersey preview" scrolling="no" loading="eager"></iframe><div id="leftJerseyHostError" class="jersey-host-error" role="alert" hidden></div></div>
+<select class="glossy-select jersey-selector" id="leftJersey" aria-label="Away jersey"><option value="-1">Default jersey</option></select>
+</div>
+<div class="panel setup-column">
+<div class="setup-title"><span class="setup-dot"></span> GAME SETTINGS</div>
+<div class="form-field"><button class="btn" id="rosterImportOpen" type="button">Load saved roster…</button></div>
+<div class="form-field"><label for="quarter">Quarter length</label>
+<select class="glossy-select" id="quarter"><option>2 minutes</option><option>3 minutes</option><option>4 minutes</option><option selected>5 minutes</option><option>6 minutes</option><option>7 minutes</option><option>8 minutes</option><option>9 minutes</option><option>10 minutes</option><option>11 minutes</option><option>12 minutes</option></select></div>
+<div class="form-field"><label for="skill">Skill level</label>
+<select class="glossy-select" id="skill"><option>Rookie</option><option>Starter</option><option selected="">All-Star</option><option>Superstar</option></select></div>
+<div class="form-field"><label for="atmosphere">Atmosphere</label>
+<select class="glossy-select" id="atmosphere">
+<option value="OFF" selected>Normal</option>
+<option value="PLAYOFF">Playoffs (Generic)</option>
+<option value="ECR1">East — First Round</option>
+<option value="WCR1">West — First Round</option>
+<option value="ECSF">East — Conference Semifinals</option>
+<option value="WCSF">West — Conference Semifinals</option>
+<option value="ECF">Eastern Conference Finals</option>
+<option value="WCF">Western Conference Finals</option>
+<option value="FINALS">NBA Finals</option>
+</select>
+<button class="playoff-options-trigger" id="playoffOptionsBtn" type="button" hidden>Configure playoff series…</button></div>
+<div class="form-field"><label for="presentationPackage">Presentation package</label>
+<select class="glossy-select" id="presentationPackage" aria-label="Custom presentation package" disabled>
+<option value="">No packages found — EA default</option></select>
+<button class="playoff-options-trigger" id="themeTransitionOptionsBtn" type="button" disabled>Theme transition settings…</button></div>
+<div class="form-field"><label for="style">Gameplay style</label>
+<select class="glossy-select" id="style"><option selected="">Simulation</option><option>Arcade</option></select></div>
+<div class="form-field"><label for="venue">Venue</label>
+<select aria-label="Select game venue" class="glossy-select" id="venue"></select></div>
+<div class="form-field"><label for="arenaMode">Arena override</label>
+<select class="glossy-select" id="arenaMode" aria-label="Arena override behavior">
+<option value="default" selected>EA default (no override)</option>
+<option value="fallback">Use selected if unset</option>
+<option value="force">Force selected arena</option>
+</select></div>
+<div class="assign-widget">
+<div class="assign-heading">CONTROLLER ASSIGNMENT</div>
+<div class="assign-track" id="assignTrack" tabindex="0" aria-label="Controller assignment. Use left and right arrows to move keyboard, or focus a device icon to move that device.">
+<span aria-hidden="true" class="track-center"></span>
+<button aria-label="Keyboard assigned to away" class="input-chip keyboard-chip" id="keyboardChip" style="left:17%" title="Keyboard · click to choose profile; drag or arrow keys to assign side" type="button">⌨</button>
+<button aria-label="Gamepad assigned to home" class="input-chip gamepad-chip" id="gamepadChip" style="left:83%" title="Controller · click to choose profile; drag or arrow keys to assign side" type="button">🎮</button>
+</div>
+<div class="assign-note">Drag to assign · click for profile · focus icon + ←/→ to change side</div>
+<button class="controller-refresh" id="refreshControllersBtn" type="button">Refresh devices</button>
+</div>
+</div>
+<div class="panel jersey-column" id="rightModelPanel">
+<div class="jersey-tag">Home jersey</div>
+<div class="model-holder"><iframe class="jersey-3d-frame" id="rightJerseyFrame" src="assets/jersey_3d_preview.html?side=right" title="Right 3D jersey preview" scrolling="no" loading="eager"></iframe><div id="rightJerseyHostError" class="jersey-host-error" role="alert" hidden></div></div>
+<select class="glossy-select jersey-selector" id="rightJersey" aria-label="Home jersey"><option value="-1">Default jersey</option></select>
+</div>
+<div class="panel team-column" id="rightTeamPanel">
+<div class="side-label">HOME TEAM</div>
+<div class="badge-disc" id="rightBadge"><img class="team-logo-image" id="rightTeamLogo" alt="" hidden><span>LAL</span></div>
+<div class="team-name" id="rightTeamName">Los Angeles Lakers</div>
+<select aria-label="Home team" class="glossy-select team-dropdown" id="rightTeam"></select>
+<div class="team-meta">Select home team</div>
+</div>
+</main>
+<div class="playoff-dialog-backdrop" id="themeTransitionDialog" role="presentation" hidden>
+ <div class="playoff-dialog" role="dialog" aria-modal="true" aria-labelledby="themeTransitionTitle">
+  <div class="playoff-dialog-title"><strong id="themeTransitionTitle">Theme transition settings</strong><button type="button" id="themeTransitionClose" aria-label="Close theme transitions">×</button></div>
+  <p class="playoff-dialog-note">Global transitions are controlled by [OVERLAY] DISABLE_TRANSITIONS in the game’s main.ini. Each theme can also disable its own transitions using the optional transition.ini.</p>
+  <div class="form-field theme-transition-field">
+   <label for="themeTransitions">Selected theme’s transitions</label>
+   <select class="glossy-select" id="themeTransitions" aria-label="Selected theme transitions" disabled>
+    <option value="1">Enabled (default)</option><option value="0">Disabled for this theme</option>
+   </select>
+   <small class="theme-transition-status" id="themeTransitionStatus" role="status">Select a custom package to inspect transition.ini.</small>
+   <small class="theme-transition-status" id="globalTransitionStatus">Global transitions: enabled (default).</small>
+  </div>
+  <div class="playoff-dialog-actions"><button class="btn" type="button" id="themeTransitionCancel">Close</button><button class="btn primary" type="button" id="saveThemeTransitions" disabled>Save theme setting</button></div>
+ </div>
+</div>
+<div class="playoff-dialog-backdrop" id="rosterImportDialog" role="presentation" hidden>
+<div class="playoff-dialog" role="dialog" aria-modal="true" aria-labelledby="rosterImportTitle">
+<div class="playoff-dialog-title"><strong id="rosterImportTitle">Load saved roster</strong><button type="button" id="rosterImportClose" aria-label="Close roster loader">×</button></div>
+<p class="playoff-dialog-note" id="rosterImportLocation">Select a roster from the selected game’s Documents saves folder. Season, Playoffs, and Dynasty saves are listed but cannot be imported as rosters.</p>
+<div class="playoff-dialog-fields"><label for="rosterImportSelect">Saved roster<select id="rosterImportSelect" class="glossy-select"></select></label></div>
+<p id="rosterImportDetails" class="playoff-dialog-note" role="status"></p>
+<p class="playoff-dialog-note">Loading replaces matching DBF files in database\currentdb and database\workingdb. Both folders are created if missing. Backups are stored in database\roster-import-backups. Close NBA Live before loading.</p>
+<div class="playoff-dialog-actions"><button class="btn" type="button" id="rosterImportCancel">Cancel</button><button class="btn primary" type="button" id="rosterImportApply">Load roster</button></div>
+</div></div>
+<div class="playoff-dialog-backdrop" id="controllerDialog" role="presentation" hidden>
+<div class="playoff-dialog controller-dialog" role="dialog" aria-modal="true" aria-labelledby="controllerDialogTitle">
+<div class="playoff-dialog-title"><strong id="controllerDialogTitle">Input configuration</strong><button type="button" id="controllerCloseBtn" aria-label="Close input configuration">×</button></div>
+<p class="controller-api-info" id="controllerApiInfo" role="status"></p>
+<div class="playoff-dialog-fields">
+<label for="controllerSource">Configuration location<select class="glossy-select" id="controllerSource"><option value="documents">Documents / NBA LIVE / configs</option><option value="installed">Game / interface / configs</option></select></label>
+<label for="controllerProfile">Control profile<select class="glossy-select" id="controllerProfile"></select></label>
+<label for="controllerNativeSlot" id="controllerSlotLabel">Game's native joystick slot<select class="glossy-select" id="controllerNativeSlot"><option value="-1">Not configured</option><option value="0">Slot 0</option><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option><option value="4">Slot 4</option><option value="5">Slot 5</option><option value="6">Slot 6</option></select></label>
+<label for="controllerPlayerLock">Player lock<select class="glossy-select" id="controllerPlayerLock"><option value="-1">EA default (-1)</option><option value="0">Native mode 0</option><option value="1">Native mode 1</option><option value="2">Native mode 2</option><option value="3">Native mode 3</option><option value="4">Native mode 4</option></select></label>
+</div>
+<button class="btn" id="controllerEditProfileBtn" type="button">Edit profile bindings</button>
+<p class="playoff-dialog-note" id="controllerConfigHint">These profiles are used by the existing native controller loader; no buttons are remapped here.</p>
+<div class="playoff-dialog-actions"><button class="btn" id="controllerCancelBtn" type="button">Cancel</button><button class="btn primary" id="controllerApplyBtn" type="button">Apply</button></div>
+</div></div>
+<div class="playoff-dialog-backdrop" id="controllerEditorDialog" role="presentation" hidden>
+<div class="playoff-dialog controller-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="controllerEditorTitle">
+<div class="playoff-dialog-title"><strong id="controllerEditorTitle">Controller binding editor</strong><button type="button" id="controllerEditorCloseBtn" aria-label="Close editor">×</button></div>
+<p class="playoff-dialog-note">Edit existing bindings or add a new binding. Other lines, directives, and comments are retained. Save As creates a separate profile; overwrite creates one .bak backup.</p>
+<div class="controller-editor-tools"><label>Profile filename <input id="controllerEditorFilename" type="text" spellcheck="false"></label><button type="button" class="btn" id="controllerEditorAddBtn">Add binding</button></div>
+<datalist id="controllerInputTokens"></datalist><datalist id="controllerActionTokens"></datalist>
+<p class="playoff-dialog-note">Click an input field or Capture, then press the desired key or physical DirectInput button. Escape cancels. Manual selection is also available below.</p>
+<div class="controller-available-tools"><label for="controllerEditorKeySearch">Available inputs</label><input id="controllerEditorKeySearch" placeholder="Filter keys / buttons..." type="search" spellcheck="false"></div>
+<div id="controllerEditorAvailable" class="controller-available-inputs" aria-label="Available binding inputs"></div>
+<p id="controllerEditorCaptureHint" class="controller-editor-capture-hint" role="status" aria-live="polite" hidden></p>
+<div id="controllerEditorRows" class="controller-editor-rows"></div>
+<details><summary>Raw configuration (advanced)</summary><textarea id="controllerEditorRaw" spellcheck="false" rows="11" aria-label="Raw controller configuration"></textarea><p class="playoff-dialog-note">Edits in the raw view are preserved, including unknown directives. Avoid editing reserved bindings such as K_ESC PAUSE.</p></details>
+<p class="playoff-dialog-note">Compatibility: verify keyboard and joystick assignments in NBA Live’s in-game Controller Configuration menu for accuracy, especially DirectInput button numbering, axes, and POV directions.</p>
+<p id="controllerEditorStatus" role="status"></p>
+<div class="playoff-dialog-actions"><button type="button" class="btn" id="controllerEditorCancelBtn">Cancel</button><button type="button" class="btn" id="controllerEditorSaveAsBtn">Save As</button><button type="button" class="btn primary" id="controllerEditorOverwriteBtn">Overwrite + backup</button></div>
+</div></div>
+<div class="playoff-dialog-backdrop" id="playoffDialog" role="presentation" hidden>
+<div class="playoff-dialog" role="dialog" aria-modal="true" aria-labelledby="playoffDialogTitle">
+  <div class="playoff-dialog-title"><strong id="playoffDialogTitle">Playoff Series Setup</strong><button type="button" id="playoffCloseBtn" aria-label="Close playoff series setup">×</button></div>
+  <p class="playoff-dialog-note">The selected atmosphere forces the native playoff mode. Optionally override the game number and series record.</p>
+  <div class="playoff-dialog-fields">
+    <label for="seriesLength">Best-of series <select class="glossy-select" id="seriesLength"><option value="1">1 game</option><option value="3">3 games</option><option value="5">5 games</option><option value="7" selected>7 games</option></select></label>
+    <label for="seriesGame">Series game <select class="glossy-select" id="seriesGame"><option value="0" selected>No override (0)</option></select></label>
+    <label for="seriesHomeWins">Home wins <select class="glossy-select" id="seriesHomeWins"></select></label>
+    <label for="seriesAwayWins">Away wins <select class="glossy-select" id="seriesAwayWins"></select></label>
+  </div>
+  <p class="playoff-dialog-validation" id="playoffValidation" role="status"></p>
+  <div class="playoff-dialog-actions"><button class="btn" type="button" id="playoffCancelBtn">Cancel</button><button class="btn primary" type="button" id="playoffSaveBtn">Apply Series Setup</button></div>
+</div></div>
+<footer class="footbar">
+<div class="action-buttons"><button class="btn" id="selectBackBtn" type="button">‹ Main Menu</button></div>
+<div class="footer-status select-footer-status"><strong id="assignText">Drag input icons to assign control</strong><span id="gamepadStatus">Gamepad: waiting for connection · D-pad navigate · A select · B back</span></div>
+<div class="action-buttons"><button class="btn primary" id="advanceBtn" type="button">Advance  ›</button></div>
+</footer>
+</section>

@@ -1,0 +1,64 @@
+<!-- Screen fragment: settingsView -->
+<section aria-label="Game settings" class="view" id="settingsView">
+<main class="settings-layout">
+<aside class="settings-side">
+<h2>GAME SETTINGS</h2>
+<button aria-pressed="true" class="settings-nav selected" id="navInGame" type="button"><span class="settings-nav-icon">⚙</span> In-Game Settings</button>
+<button aria-pressed="false" class="settings-nav" id="navDetail" type="button"><span class="settings-nav-icon">▦</span> Display Settings</button>
+<button aria-pressed="false" class="settings-nav" id="navGameplay" type="button"><span class="settings-nav-icon">◉</span> Gameplay Settings</button>
+<button aria-pressed="false" class="settings-nav" id="navCamera" type="button"><span class="settings-nav-icon">◎</span> Camera Settings</button>
+<button aria-pressed="false" class="settings-nav" id="navRules" type="button"><span class="settings-nav-icon">☷</span> Rules</button>
+<button aria-pressed="false" class="settings-nav" id="navPreferences" type="button"><span class="settings-nav-icon">♫</span> Preferences</button>
+<button aria-pressed="false" class="settings-nav" hidden="" id="navRaw" type="button"><span class="settings-nav-icon">⌘</span> Raw Settings <small>DEV</small></button>
+<button aria-pressed="false" class="settings-nav" hidden="" id="navDebug" type="button"><span class="settings-nav-icon">⌨</span> Debug Console <small>DEV</small></button>
+<div class="settings-footnote">Ordinary settings use <b>settings.dat</b>. Save updates changed values across configuration files. Use Save Specific to update only one file.</div>
+</aside>
+<article class="settings-center">
+<div class="settings-head">
+<div><h2 id="settingsTitle">In-Game Settings</h2><p id="settingsSubtitle">Gameplay · duration · presentation</p></div>
+<div class="settings-data-pill" id="settingsSource">Bundled reference (not EA defaults)</div>
+</div>
+<div class="settings-tabs" id="settingsAiTabs">
+<button aria-pressed="true" class="settings-tab" data-settings-group="general" type="button">General</button>
+<button aria-pressed="false" class="settings-tab" data-settings-group="user" type="button">User</button>
+<button aria-pressed="false" class="settings-tab" data-settings-group="cpu" type="button">CPU</button>
+<div class="settings-bank">
+<button aria-pressed="true" class="settings-tab" data-settings-bank="arcade" type="button">Arcade</button>
+<button aria-pressed="false" class="settings-tab" data-settings-bank="simulation" type="button">Simulation</button>
+</div>
+<span class="tab-hint" id="settingsAiCount"></span>
+</div>
+<div class="settings-tabs" id="settingsCameraTabs" style="display:none">
+<button aria-pressed="true" class="settings-tab" data-camera-mode="5v5" type="button">5v5 Mode</button>
+<button aria-pressed="false" class="settings-tab" data-camera-mode="3point" type="button">3-Point Contest</button>
+<button aria-pressed="false" class="settings-tab" data-camera-mode="dunk" type="button">Dunk Contest</button>
+</div>
+<div class="settings-tabs" id="settingsRawFilters" style="display:none">
+<input aria-label="Search raw setting names" autocomplete="off" id="rawSettingsSearch" placeholder="Search setting names or IDs..." type="search"/>
+<select aria-label="Filter raw field type" id="rawSettingsGroup"><option value="all">All types</option><option value="ai">AI sliders</option><option value="detail">Integer</option><option value="boolean">Boolean</option></select>
+<span class="tab-hint" id="rawCount"></span>
+</div>
+<div class="settings-info" id="settingsInfo">Changes are staged until Save. Only edited fields are written; unrelated bytes are preserved.</div>
+<div aria-live="off" class="settings-list" id="settingsRows"></div>
+</article>
+</main>
+<footer class="footbar">
+<div class="footer-status"><strong id="settingsDirty">No unsaved changes</strong><span id="settingsSaveStatus">Reference settings.dat loaded</span></div>
+<div class="action-buttons settings-actions">
+<input accept=".dat,application/octet-stream" hidden="" id="settingsBrowserFile" type="file"/>
+<button class="btn" id="settingsOpen" type="button">Open .dat</button>
+<button class="btn" id="settingsReload" type="button">Reset</button>
+<button class="btn" id="settingsSave" type="button" title="Save all changed settings (Ctrl+S)">Save All</button>
+<div class="save-specific-wrap" id="saveSpecificWrap">
+<button class="btn" id="saveSpecificToggle" type="button" aria-haspopup="true" aria-expanded="false">Save Specific ▾</button>
+<div class="save-specific-menu" id="saveSpecificMenu" hidden role="group" aria-label="Save specific configuration file">
+<button type="button" data-save-specific="dat">settings.dat</button>
+<button type="button" data-save-specific="ini">main.ini</button>
+</div>
+</div>
+<button class="btn" id="settingsSaveAs" type="button" title="Save settings.dat to another location">Save As…</button>
+<button aria-pressed="false" class="btn developer-toggle" id="devModeToggle" type="button">Developer Mode: Off</button>
+<button class="btn" id="settingsBack" type="button">‹ Back</button>
+</div>
+</footer>
+</section>
